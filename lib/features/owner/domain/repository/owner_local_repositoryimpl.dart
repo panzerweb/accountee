@@ -1,4 +1,3 @@
-import 'package:accountee/core/config/database.dart';
 import 'package:accountee/core/error/local_error_mapper.dart';
 import 'package:accountee/features/owner/data/datasource/owner_local_datasource.dart';
 import 'package:accountee/features/owner/data/mapper/owner_dto_mapper.dart';

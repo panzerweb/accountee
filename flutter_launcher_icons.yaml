@@ -1,0 +1,15 @@
+flutter_launcher_icons:
+  android: true
+  ios: true
+
+  # Opaque, square icon for legacy Android and iOS.
+  image_path: "assets/logo_bg.png"
+  remove_alpha_ios: true
+
+  # The foreground already contains its safe-zone padding.
+  adaptive_icon_background: "#000002"
+  adaptive_icon_foreground: "assets/logo_adaptive.png"
+  adaptive_icon_foreground_inset: 0
+
+  # Android 13+ themed icon (same white-on-transparent mark).
+  adaptive_icon_monochrome: "assets/logo_adaptive.png"

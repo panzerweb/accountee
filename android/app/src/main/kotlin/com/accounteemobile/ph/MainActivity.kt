@@ -1,4 +1,4 @@
-package com.example.accountee
+package com.accounteemobile.ph
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -41,11 +41,13 @@ class CardMedia extends StatelessWidget {
       content = Image(
         image: image!,
         fit: fit,
-        errorBuilder: (_, __, ___) =>
+        errorBuilder: (_, _, _) =>
             Center(child: Icon(Icons.broken_image_outlined, color: foreground)),
       );
     } else {
-      content = Center(child: Icon(icon, size: iconSize, color: foreground));
+      content = Center(
+        child: Icon(icon, size: iconSize, color: foreground),
+      );
     }
 
     return ClipRRect(
@@ -149,7 +151,8 @@ class CardTextContent extends StatelessWidget {
           Text(
             subtitle!,
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: subtitleColor ??
+              color:
+                  subtitleColor ??
                   foregroundColor ??
                   theme.colorScheme.onSurfaceVariant,
             ),

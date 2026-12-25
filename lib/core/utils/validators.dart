@@ -32,9 +32,7 @@ class Validators {
       return null;
     }
 
-    final pattern = RegExp(
-      r'^[^\s@]+@[^\s@]+\.[^\s@]+$',
-    );
+    final pattern = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
 
     return pattern.hasMatch(value.trim()) ? null : message;
   }
@@ -61,32 +59,23 @@ class Validators {
     }
 
     if (value.length < minLength) {
-      return message ??
-          'Password must have at least $minLength characters.';
+      return message ?? 'Password must have at least $minLength characters.';
     }
 
-    if (requireUppercase &&
-        !RegExp(r'[A-Z]').hasMatch(value)) {
-      return message ??
-          'Password must contain an uppercase letter.';
+    if (requireUppercase && !RegExp(r'[A-Z]').hasMatch(value)) {
+      return message ?? 'Password must contain an uppercase letter.';
     }
 
-    if (requireLowercase &&
-        !RegExp(r'[a-z]').hasMatch(value)) {
-      return message ??
-          'Password must contain a lowercase letter.';
+    if (requireLowercase && !RegExp(r'[a-z]').hasMatch(value)) {
+      return message ?? 'Password must contain a lowercase letter.';
     }
 
-    if (requireNumber &&
-        !RegExp(r'[0-9]').hasMatch(value)) {
-      return message ??
-          'Password must contain a number.';
+    if (requireNumber && !RegExp(r'[0-9]').hasMatch(value)) {
+      return message ?? 'Password must contain a number.';
     }
 
-    if (requireSpecialCharacter &&
-        !RegExp(r'[^A-Za-z0-9\s]').hasMatch(value)) {
-      return message ??
-          'Password must contain a special character.';
+    if (requireSpecialCharacter && !RegExp(r'[^A-Za-z0-9\s]').hasMatch(value)) {
+      return message ?? 'Password must contain a special character.';
     }
 
     return null;
@@ -124,22 +113,15 @@ class Validators {
       return null;
     }
 
-    final normalized = value.trim().replaceAll(
-      RegExp(r'[\s()-]'),
-      '',
-    );
+    final normalized = value.trim().replaceAll(RegExp(r'[\s()-]'), '');
 
     if (!RegExp(r'^\+?[0-9]+$').hasMatch(normalized)) {
       return message;
     }
 
-    final digits = normalized.replaceFirst(
-      RegExp(r'^\+'),
-      '',
-    );
+    final digits = normalized.replaceFirst(RegExp(r'^\+'), '');
 
-    if (digits.length < minDigits ||
-        digits.length > maxDigits) {
+    if (digits.length < minDigits || digits.length > maxDigits) {
       return message;
     }
 
@@ -150,11 +132,7 @@ class Validators {
   ///
   /// Usage:
   /// validator: (value) => Validators.minLength(value, 3)
-  static String? minLength(
-    String? value,
-    int length, {
-    String? message,
-  }) {
+  static String? minLength(String? value, int length, {String? message}) {
     if (value == null || value.isEmpty) {
       return null;
     }
@@ -168,11 +146,7 @@ class Validators {
   ///
   /// Usage:
   /// validator: (value) => Validators.maxLength(value, 50)
-  static String? maxLength(
-    String? value,
-    int length, {
-    String? message,
-  }) {
+  static String? maxLength(String? value, int length, {String? message}) {
     if (value == null || value.isEmpty) {
       return null;
     }
@@ -198,9 +172,7 @@ class Validators {
 
     final number = num.tryParse(value.trim());
 
-    return number == null || !number.isFinite
-        ? message
-        : null;
+    return number == null || !number.isFinite ? message : null;
   }
 
   /// Checks whether a number is within a given range.
@@ -240,10 +212,7 @@ class Validators {
   ///
   /// Usage:
   /// validator: Validators.url
-  static String? url(
-    String? value, {
-    String message = 'Enter a valid URL.',
-  }) {
+  static String? url(String? value, {String message = 'Enter a valid URL.'}) {
     if (value == null || value.trim().isEmpty) {
       return null;
     }
